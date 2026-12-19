@@ -171,15 +171,55 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
   .faixa .trilho{animation-duration:72s}
   .rv{transition:none;opacity:1;transform:none}
 }
+
+/* revisão pelas skills: hallmark / vercel / emil / ui-ux-pro-max */
+html,body{overflow-x:clip}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--foco:#e8c987}
+:focus-visible{outline:2px solid var(--foco);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ouro);color:#171006;padding:12px 20px;z-index:50;font-weight:600}
+.skip:focus{left:12px;top:12px}
+section[id],.hero[id]{scroll-margin-top:84px}
+h1,h2,.manifesto .frase{text-wrap:balance}
+p{text-wrap:pretty}
+.provas b,.unidade .horario{font-variant-numeric:tabular-nums}
+.opt{min-height:48px}
+.opt:active{transform:scale(.97)}
+.opt{transition:border-color .2s var(--ease-out),background .2s var(--ease-out),color .2s var(--ease-out),transform .12s var(--ease-out)}
+.btn{transition:background .25s var(--ease-out),color .25s var(--ease-out),transform .12s var(--ease-out)}
+.servico{transition:background .25s var(--ease-out)}
+.servico:hover{padding-left:6px}
+.servico h3{transition:transform .3s var(--ease-out)}
+.servico:hover h3{transform:translateX(10px)}
+.rv{transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+/* eyebrow: sem caixa-alta rastreada (hallmark 54/67) — rótulo serifado itálico */
+.eyebrow{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.02rem;letter-spacing:.01em;text-transform:none;color:var(--ouro-claro)}
+.eyebrow::before{width:26px;background:linear-gradient(90deg,transparent,var(--ouro))}
+/* gota de mel: filete que escorre sob o hero */
+.gota{height:54px;position:relative;overflow:hidden}
+.gota svg{position:absolute;inset:0;width:100%;height:100%}
+/* ritual: células do favo numeradas */
+.ritual{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,44px);margin-top:52px}
+.ritual .celula{border-top:1px solid var(--linha);padding-top:22px;position:relative}
+.ritual .celula::before{content:"⬡";position:absolute;top:-14px;left:0;background:var(--preto);padding-right:12px;color:var(--ouro);font-size:1.05rem}
+.ritual b{font-family:var(--serif);font-weight:600;font-size:1.28rem;display:block;margin-bottom:8px}
+.ritual p{color:var(--areia);font-size:.95rem;margin:0}
+.ritual .tempo{font-family:var(--serif);font-style:italic;color:var(--ouro-claro);font-size:.92rem;display:block;margin-top:12px}
+/* régua de precisão sob serviços */
+.regua{height:14px;margin-top:8px;opacity:.55;background:repeating-linear-gradient(90deg,var(--linha) 0 1px,transparent 1px 28px);-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.quiz .progresso{height:2px;background:var(--linha);margin-top:26px;position:relative;overflow:hidden}
+.quiz .progresso i{position:absolute;inset:0;background:linear-gradient(90deg,var(--ouro),var(--ouro-claro));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
+@media(max-width:820px){.ritual{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.gota{display:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#quiz">Ir direto para o agendamento</a>
 
 <header>
   <div class="wrap">
     <a class="marca" href="#topo" aria-label="Colmeia Barbearia — início">
-      <img src="img/simbolo.png" alt="">
-      <span>COLMEIA<small>BARBEARIA · BRASÍLIA</small></span>
+      <img src="img/simbolo.png" alt="" width="44" height="17">
+      <span>COLMEIA<small>BARBEARIA, BRASÍLIA</small></span>
     </a>
     <nav>
       <a href="#servicos">Serviços</a>
@@ -193,8 +233,8 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
 <div class="hero" id="topo">
   <div class="favo" aria-hidden="true"></div>
   <div class="wrap">
-    <img class="simbolo" src="img/simbolo.png" alt="Símbolo da Colmeia Barbearia — favo de mel em dourado">
-    <p class="eyebrow">Lago Sul &amp; Asa Norte · Brasília</p>
+    <img class="simbolo" width="190" height="75" fetchpriority="high" src="img/simbolo.png" alt="Símbolo da Colmeia Barbearia — favo de mel em dourado">
+    <p class="eyebrow">Lago Sul e Asa Norte, Brasília</p>
     <h1>Você, sempre<span class="linha2">impecável.</span></h1>
     <p class="sub">Corte na navalha, barba desenhada e visagismo em <b>três endereços de Brasília</b> — com atendimento de hora marcada e o seu horário respeitado.</p>
     <div class="cta">
@@ -209,6 +249,7 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
   </div>
 </div>
 
+<div class="gota" aria-hidden="true"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path d="M0 0h1440v6c-180 0-240 34-360 34S900 12 720 12 480 44 360 44 120 6 0 6z" fill="#12100d"/></svg></div>
 <div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
 
 <section class="manifesto">
@@ -219,6 +260,18 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
   </div>
 </section>
 
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">O ritual da casa</p>
+    <h2>Como a colmeia trabalha</h2>
+    <div class="ritual">
+      <div class="celula rv"><b>A leitura</b><p>Antes da tesoura, o barbeiro lê seu rosto, seu cabelo e sua rotina. O corte nasce dessa conversa, não de uma foto salva no celular.</p><span class="tempo">primeiros minutos</span></div>
+      <div class="celula rv"><b>A precisão</b><p>Navalha, contorno e acabamento conferidos no espelho, ângulo por ângulo. Detalhe aqui não é enfeite: é o padrão que dá nome à casa.</p><span class="tempo">durante o atendimento</span></div>
+      <div class="celula rv"><b>A constância</b><p>Corte bom é corte mantido. No clube de assinatura, você volta toda semana e sai sempre do mesmo jeito: impecável.</p><span class="tempo">toda semana</span></div>
+    </div>
+  </div>
+</section>
 <section id="servicos" style="padding-top:0">
   <div class="wrap">
     <p class="eyebrow">Serviços</p>
@@ -227,24 +280,24 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
       <a class="servico rv" href="#quiz">
         <span class="n">01</span>
         <span><h3>Corte na navalha</h3><p>A técnica assinatura da casa: acabamento limpo, contorno desenhado e um corte pensado para o seu rosto — não para a foto do momento.</p></span>
-        <span class="seta">agendar →</span>
+        <span class="seta">agendar</span>
       </a>
       <a class="servico rv" href="#quiz">
         <span class="n">02</span>
         <span><h3>Barba</h3><p>Desenho, alinhamento e cuidado com a pele, para a barba acompanhar o corte na mesma régua.</p></span>
-        <span class="seta">agendar →</span>
+        <span class="seta">agendar</span>
       </a>
       <a class="servico rv" href="#quiz">
         <span class="n">03</span>
         <span><h3>Visagismo</h3><p>Antes da tesoura, a conversa: formato do rosto, rotina e estilo de vida definem o corte certo para você.</p></span>
-        <span class="seta">agendar →</span>
+        <span class="seta">agendar</span>
       </a>
       <a class="servico rv" href="#quiz">
         <span class="n">04</span>
         <span><h3>Esmalteria</h3><p>O cuidado completo também nas mãos, no mesmo endereço e no mesmo horário do seu corte.</p></span>
-        <span class="seta">agendar →</span>
+        <span class="seta">agendar</span>
       </a>
-    </div>
+    </div><div class="regua" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -262,11 +315,11 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
         </div>
       </div>
       <div class="cartao rv" aria-hidden="true">
-        <img src="img/simbolo.png" alt="">
+        <img src="img/simbolo.png" alt="" width="150" height="59" loading="lazy">
         <div class="nome">COLMEIA</div>
         <div class="clube-nome">clube de assinatura</div>
         <div class="regra"></div>
-        <small>Lago Sul · Asa Norte 307 · 308</small>
+        <small>Lago Sul, Asa Norte 307 e 308</small>
       </div>
     </div>
   </div>
@@ -275,35 +328,35 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
 <section id="quiz">
   <div class="wrap">
     <div class="quiz rv">
-      <p class="eyebrow">Agendamento rápido · 30 segundos</p>
-      <h2>Antes da cadeira, <em>três respostas</em></h2>
+      <p class="eyebrow">Agendamento rápido, 30 segundos</p>
+      <h2>Antes da cadeira, <em>três respostas</em></h2><div class="progresso" aria-hidden="true"><i id="barra"></i></div><p class="nota" id="status" aria-live="polite" style="margin-top:14px">Responda as três e a mensagem se monta sozinha.</p>
 
       <div class="q" data-k="servico">
         <p><i>01</i>O que você quer fazer?</p>
         <div class="opts">
-          <button class="opt" type="button">Corte</button>
-          <button class="opt" type="button">Barba</button>
-          <button class="opt" type="button">Corte + barba</button>
-          <button class="opt" type="button">Clube de assinatura</button>
+          <button class="opt" type="button" aria-pressed="false">Corte</button>
+          <button class="opt" type="button" aria-pressed="false">Barba</button>
+          <button class="opt" type="button" aria-pressed="false">Corte + barba</button>
+          <button class="opt" type="button" aria-pressed="false">Clube de assinatura</button>
         </div>
       </div>
 
       <div class="q" data-k="frequencia">
         <p><i>02</i>De quanto em quanto tempo você corta?</p>
         <div class="opts">
-          <button class="opt" type="button">Toda semana</button>
-          <button class="opt" type="button">A cada 15 dias</button>
-          <button class="opt" type="button">Uma vez por mês</button>
-          <button class="opt" type="button">Só quando precisa</button>
+          <button class="opt" type="button" aria-pressed="false">Toda semana</button>
+          <button class="opt" type="button" aria-pressed="false">A cada 15 dias</button>
+          <button class="opt" type="button" aria-pressed="false">Uma vez por mês</button>
+          <button class="opt" type="button" aria-pressed="false">Só quando precisa</button>
         </div>
       </div>
 
       <div class="q" data-k="unidade">
         <p><i>03</i>Qual unidade fica melhor para você?</p>
         <div class="opts">
-          <button class="opt" type="button" data-fone="5561982042499">Lago Sul</button>
-          <button class="opt" type="button" data-fone="5561994057959">Asa Norte 307</button>
-          <button class="opt" type="button" data-fone="5561994057959">Asa Norte 308</button>
+          <button class="opt" type="button" aria-pressed="false" data-fone="5561982042499">Lago Sul</button>
+          <button class="opt" type="button" aria-pressed="false" data-fone="5561994057959">Asa Norte 307</button>
+          <button class="opt" type="button" aria-pressed="false" data-fone="5561994057959">Asa Norte 308</button>
         </div>
       </div>
 
@@ -333,19 +386,19 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
         <h3>Lago Sul<small>Shopping Deck Brasil</small></h3>
         <p>SHIS CL QI 11, Bloco O-2, Loja 22<br>Lago Sul, Brasília/DF</p>
         <p class="horario">Ter–sáb<br>9h às 19h</p>
-        <a href="https://wa.me/5561982042499" target="_blank" rel="noopener">(61) 98204-2499 →</a>
+        <a href="https://wa.me/5561982042499" target="_blank" rel="noopener">(61) 98204-2499</a>
       </div>
       <div class="unidade rv">
         <h3>Asa Norte 307<small>CLN 307</small></h3>
         <p>CLN 307, Loja 28<br>Asa Norte, Brasília/DF</p>
-        <p class="horario">Ter–sex · 9h às 20h<br>Sáb · 9h às 19h</p>
-        <a href="https://wa.me/5561994057959" target="_blank" rel="noopener">(61) 99405-7959 →</a>
+        <p class="horario">Ter–sex, 9h às 20h<br>Sáb, 9h às 19h</p>
+        <a href="https://wa.me/5561994057959" target="_blank" rel="noopener">(61) 99405-7959</a>
       </div>
       <div class="unidade rv">
         <h3>Asa Norte 308<small>Asa Norte</small></h3>
         <p>Asa Norte, Brasília/DF<br>Confirme endereço e horário pelo WhatsApp.</p>
         <p class="horario">Hora marcada</p>
-        <a href="https://wa.me/5561994057959" target="_blank" rel="noopener">(61) 99405-7959 →</a>
+        <a href="https://wa.me/5561994057959" target="_blank" rel="noopener">(61) 99405-7959</a>
       </div>
     </div>
   </div>
@@ -355,10 +408,10 @@ footer small{display:block;margin-top:34px;font-size:.8rem;color:#7d7057}
   <div class="wrap">
     <div class="grade">
       <a class="marca" href="#topo">
-        <img src="img/simbolo.png" alt="">
-        <span>COLMEIA<small>BARBEARIA · BRASÍLIA</small></span>
+        <img src="img/simbolo.png" alt="" width="44" height="17">
+        <span>COLMEIA<small>BARBEARIA, BRASÍLIA</small></span>
       </a>
-      <p>Lago Sul · Asa Norte 307 · Asa Norte 308<br>
+      <p>Lago Sul, Asa Norte 307 e Asa Norte 308<br>
       Instagram <a href="https://www.instagram.com/colmeiabarbearia" target="_blank" rel="noopener">@colmeiabarbearia</a></p>
     </div>
     <small>Você, sempre impecável. Atendimento com hora marcada.</small>
@@ -381,7 +434,7 @@ addEventListener('scroll',()=>{flut.classList.toggle('on',scrollY>innerHeight*.8
 const ans={};let fone='';
 document.querySelectorAll('.q').forEach(q=>{
   q.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
-    q.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+    q.querySelectorAll('.opt').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
     b.classList.add('sel');
     ans[q.dataset.k]=b.textContent.trim();
     if(b.dataset.fone)fone=b.dataset.fone;
@@ -389,6 +442,9 @@ document.querySelectorAll('.q').forEach(q=>{
   }));
 });
 function atualizar(){
+  const feitas=['servico','frequencia','unidade'].filter(k=>ans[k]).length;
+  document.getElementById('barra').style.transform='scaleX('+(feitas/3)+')';
+  document.getElementById('status').textContent=feitas===3?'Pronto. É só enviar.':('Falta'+(3-feitas===1?'':'m')+' '+(3-feitas)+' resposta'+(3-feitas===1?'':'s')+'.');
   const s=document.getElementById('send');
   if(ans.servico&&ans.frequencia&&ans.unidade&&fone){
     const msg='Oi! Quero agendar na Colmeia ('+ans.unidade+'). Serviço: '+ans.servico+'. Costumo cortar: '+ans.frequencia.toLowerCase()+'. Qual o melhor horário?';
